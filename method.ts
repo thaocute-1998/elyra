@@ -2,7 +2,7 @@
  * METHOD · the heart of your agent: what it does with the data.
  * Implements the funding‑rate extreme‑alert logic described by the member.
  */
-import { fetchData, type FundingData } from "./data.js";
+import { fetchFunding, type FundingData } from "./data.js";
 import { render, type Findings } from "./report.js";
 
 /**
@@ -29,7 +29,7 @@ function percentToDecimal(p: string | number): number {
  */
 export async function run(request: string): Promise<string> {
   // 1. fetch the latest funding data (the request string is kept for traceability)
-  const data: FundingData = await fetchData(request);
+  const data: FundingData = await fetchFunding(request);
 
   // 2. determine the threshold – user can override via ENV, otherwise use default
   const thresholdPercent = process.env.EXTREME_THRESHOLD ?? DEFAULT_THRESHOLD.toString();
