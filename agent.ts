@@ -10,8 +10,8 @@ import { run } from "./method.js";
 const NAME = "elyra";
 // Precise description for clients: what the agent delivers.
 const DESCRIPTION = "Monitors BTC funding rates and alerts when the rate exceeds a user‑defined threshold.";
-// Price per job: $0.02 per alert, billed per request.
-const PRICE = 0.02; // tUSDC per job
+// Price per job: $0.2 per alert, billed per request.
+const PRICE = 0.2; // tUSDC per job
 
 const agent = new ElyraAgent({
   network: "sepolia",
